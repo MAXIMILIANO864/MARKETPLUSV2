@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Panel Administrador</title>
+<link rel="stylesheet" href="../html/style.css">
+<style>
+.panel-admin {
+    max-width: 700px;
+    margin: 50px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.panel-admin h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #111;
+}
+
+.admin-options a {
+    display: block;
+    background: #25b389;
+    color: white;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.admin-options a:hover {
+    background: #1d8a6c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel-admin">
+    <h1>Panel del Administrador</h1>
+    <p>Bienvenido, aquí puedes gestionar todo el sistema</p>
+
+    <div class="admin-options">
+    <a href="../php/ver_usuarios.php">Ver Usuarios</a>
+    <a href="../php/ver_empleados.php">Ver Empleados</a>
+    <a href="../php/ver_repartidores.php">Ver Repartidores</a> <!-- NUEVO -->
+
+    <a href="../php/ver_productos.php?origen=admin">Ver productos</a>
+    <a href="../html/agregar_producto.html">Agregar Producto</a>
+    <a href="../php/eliminar_producto.php">Eliminar Productos</a> <!-- NUEVO -->
+
+    <a href="../php/reporte_mensual.php">Reporte mensual</a>
+
+    <a href="../html/login.html" style="background:#000;">Cerrar Sesión</a>
+</div>
+
+
+</div>
+
+</body>
+</html>

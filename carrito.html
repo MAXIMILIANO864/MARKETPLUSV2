@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carrito de compras - MarketPlus</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+        background: #eef1fb;
+        font-family: Arial;
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        background: #24a880;
+        padding: 15px 30px;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    h1 {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    /* TARJETA DE RESUMEN */
+    .resumen-compra {
+        width: 380px;
+        margin: 20px auto;
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        text-align: left;
+    }
+
+    .resumen-compra h2 {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .producto {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .total {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .btn-finalizar {
+        width: 100%;
+        margin-top: 20px;
+        background: #1f8e4b;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .btn-finalizar:hover {
+        background: #15763d;
+    }
+
+    /* UBICACIÓN */
+    .ubicacion-box {
+        width: 380px;
+        margin: 20px auto;
+        text-align: center;
+    }
+
+    .ubicacion-box input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin-top: 5px;
+        background: white;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<header>
+    <h2>🛒 Carrito de compras</h2>
+    <a href="tienda.php" style="color:white;">Volver a la tienda</a>
+</header>
+
+<h1>Productos en tu carrito</h1>
+
+<!-- 🔵 LISTA DEL CARRITO -->
+<div id="carrito-lista">
+  <?php include("../php/carrito.php"); ?>
+</div>
+
+<!-- 🔵 RESUMEN DE COMPRA -->
+<div class="resumen-compra">
+    <h2>Resumen de compra</h2>
+
+    <div class="lista-productos">
+        <?php 
+        session_start();
+        $total = 0;
+
+        if(isset($_SESSION['carrito']) && !empty($_SESSION['carrito'])){
+
+            foreach($_SESSION['carrito'] as $item){
+
+                $subtotal = $item['precio'] * $item['cantidad'];
+                $total += $subtotal;
+
+                echo "
+                <div class='producto'>
+                    <span>{$item['nombre']} (x{$item['cantidad']})</span>
+                    <span>$ ".number_format($subtotal,2)."</span>
+                </div>";
+            }
+
+        } else {
+            echo "<p>No hay productos en el carrito.</p>";
+        }
+        ?>
+    </div>
+
+    <div class="total">
+        <span>Total:</span>
+        <span>$ <?php echo number_format($total,2); ?></span>
+    </div>
+
+    <form action="../php/finalizar_compra.php" method="POST">
+        <input type="hidden" name="ubicacion" id="ubicacionHidden">
+        <button type="submit" class="btn-finalizar">Finalizar compra</button>
+    </form>
+</div>
+
+<!-- 🔵 UBICACIÓN DE ENTREGA -->
+<div class="ubicacion-box">
+    <h3>Ubicación para la entrega:</h3>
+    <input type="text" id="ubicacion" placeholder="Ejemplo: Calle 123, Buenos Aires">
+</div>
+
+<script>
+document.querySelector("form").addEventListener("submit", function(){
+    document.getElementById("ubicacionHidden").value =
+        document.getElementById("ubicacion").value;
+});
+</script>
+
+</body>
+</html>
